@@ -12,17 +12,18 @@ import { Track } from './entities/track.entity'; //
   imports: [
     TypeOrmModule.forRoot({
       type: 'postgres',
-      host: 'db',
-      port: 5432,
-      username: 'user',
-      password: 'pass',
-      database: 'mydb',
+      // Sử dụng 'url' thay vì host, port, username, password riêng lẻ
+      url:
+        process.env.DATABASE_URL || 'postgres://user:pass@localhost:5432/mydb',
       entities: [Artist, Album, Track],
       synchronize: true,
+      ssl: {
+        rejectUnauthorized: false, // BẮT BUỘC: Cho phép kết nối SSL đến Neon
+      },
     }),
-    TypeOrmModule.forFeature([Artist, Album, Track]), // QUAN TRỌNG: Thêm dòng này
+    TypeOrmModule.forFeature([Artist, Album, Track]),
   ],
-  controllers: [AppController, MusicController], // Đăng ký MusicController
-  providers: [AppService, ScannerService], // Đăng ký ScannerService
+  controllers: [AppController, MusicController],
+  providers: [AppService, ScannerService],
 })
 export class AppModule {}

@@ -1,12 +1,14 @@
-import { NestFactory } from '@nestjs/core';
-import { AppModule } from './app.module';
-
+// backend/src/main.ts
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  // THÊM DÒNG NÀY ĐỂ MỞ CỬA CHO FRONTEND
-  app.enableCors(); 
+  // Thêm dòng này
+  app.enableCORS({
+    origin: 'http://localhost:4000', // Port của Front-end (Next.js thường là 3000)
+    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
+    credentials: true,
+  });
 
-  await app.listen(3000);
+  await app.listen(3000); // Đảm bảo không trùng port với frontend
 }
 bootstrap();
