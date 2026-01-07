@@ -8,7 +8,7 @@ services:
       target: development
     container_name: nodejs_backend
     ports:
-      - "3001:3000"  # Máy thật dùng 3001, trong Docker dùng 3000
+      - "3001:3000" # Máy thật dùng 3001, trong Docker dùng 3000
       - "9229:9229"
     volumes:
       - ./backend:/usr/src/app
@@ -17,10 +17,10 @@ services:
     environment:
       - NODE_ENV=development
       - DATABASE_URL=${DATABASE_URL}
-  
+
   frontend:
-    build: 
-      context: ./nextjs/frontend
+    build:
+      context: ./frontend
       dockerfile: Dockerfile
     container_name: nextjs_frontend
     ports:
