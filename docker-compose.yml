@@ -18,15 +18,24 @@ services:
       - NODE_ENV=development
       - DATABASE_URL=${DATABASE_URL}
 
-  frontend:
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile
-    container_name: nextjs_frontend
-    ports:
-      - "4000:3000"
-    volumes:
-      - ./nextjs/frontend:/usr/src/app
-      - /usr/src/app/node_modules
+  # THÊM SERVICE NÀY
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflare_tunnel
+    restart: always
+    command: tunnel run
     environment:
-      - NEXT_PUBLIC_API_URL=http://localhost:3001
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
+
+  # frontend:
+  #   build:
+  #     context: ./frontend
+  #     dockerfile: Dockerfile
+  #   container_name: nextjs_frontend
+  #   ports:
+  #     - "4000:3000"
+  #   volumes:
+  #     - ./frontend:/usr/src/app
+  #     - /usr/src/app/node_modules
+  #   environment:
+  #     - NEXT_PUBLIC_API_URL=http://localhost:3001
