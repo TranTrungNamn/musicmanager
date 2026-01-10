@@ -1,6 +1,14 @@
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, CreateDateColumn } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  ManyToOne,
+  CreateDateColumn,
+  Index,
+} from 'typeorm';
 import { Album } from './album.entity';
 
+// @Index()
 @Entity('tracks')
 export class Track {
   @PrimaryGeneratedColumn('uuid')
@@ -19,7 +27,7 @@ export class Track {
   duration: number; // Thời lượng (giây)
 
   // --- Thông số kỹ thuật chuyên sâu cho FLAC ---
-  
+
   @Column({ type: 'int', nullable: true })
   bitrate: number; // kbps
 
