@@ -6,6 +6,8 @@ services:
       context: ./backend
       dockerfile: Dockerfile
       target: development
+    env_file:
+      - .env
     container_name: nodejs_backend
     ports:
       - "3001:3000" # Máy thật dùng 3001, trong Docker dùng 3000

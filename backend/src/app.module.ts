@@ -1,27 +1,22 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { BenchmarkController } from './benchmark.controller';
-import { SeederService } from './seeder.service';
+import { BenchmarkModule } from './modules/benchmark/benchmark.module';
 import { Artist } from './entities/artist.entity';
 import { Album } from './entities/album.entity';
 import { Track } from './entities/track.entity';
+import { ConfigModule } from '@nestjs/config'; // Thêm dòng này
 
 @Module({
   imports: [
+    ConfigModule.forRoot(),
     TypeOrmModule.forRoot({
       type: 'postgres',
-      // Đảm bảo DATABASE_URL trong .env hoặc docker-compose đúng
-      url:
-        process.env.DATABASE_URL || 'postgres://user:pass@localhost:5432/mydb',
+      url: process.env.DATABASE_URL || '. . .',
       entities: [Artist, Album, Track],
-      synchronize: true, // Tự động tạo bảng (chỉ dùng cho dev/demo)
-      ssl: {
-        rejectUnauthorized: false,
-      },
+      synchronize: true, // Auto tạo bảng cho tiện demo
+      logging: false, // Tắt log SQL cho đỡ rối mắt khi seeding
     }),
-    TypeOrmModule.forFeature([Artist, Album, Track]),
+    BenchmarkModule, // Chỉ nạp module này
   ],
-  controllers: [BenchmarkController], // Chỉ nạp controller demo
-  providers: [SeederService], // Chỉ nạp service tạo dữ liệu giả
 })
 export class AppModule {}
