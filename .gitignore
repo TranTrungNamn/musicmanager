@@ -16,3 +16,5 @@ backend/library/
 # Các file rác của hệ điều hành
 .DS_Store
 Thumbs.db
+
+Desktop.ini

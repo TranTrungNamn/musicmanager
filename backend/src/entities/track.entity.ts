@@ -8,12 +8,12 @@ import {
 } from 'typeorm';
 import { Album } from './album.entity';
 
-// @Index()
 @Entity('tracks')
 export class Track {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
+  @Index()
   @Column()
   title: string; // Tên bài hát từ Metadata
 

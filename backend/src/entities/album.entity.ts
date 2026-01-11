@@ -1,8 +1,14 @@
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, OneToMany } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  ManyToOne,
+  OneToMany,
+} from 'typeorm';
 import { Artist } from './artist.entity';
 import { Track } from './track.entity';
 
-@Entity()
+@Entity('albums')
 export class Album {
   @PrimaryGeneratedColumn('uuid')
   id: string;

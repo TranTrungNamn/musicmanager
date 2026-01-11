@@ -1,7 +1,7 @@
 import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm';
 import { Album } from './album.entity';
 
-@Entity()
+@Entity('aritsts')
 export class Artist {
   @PrimaryGeneratedColumn('uuid')
   id: string;

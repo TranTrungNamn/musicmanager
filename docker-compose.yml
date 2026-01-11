@@ -19,11 +19,11 @@ services:
       - DATABASE_URL=${DATABASE_URL}
 
   # THÊM SERVICE NÀY
-  tunnel:
-    image: cloudflare/cloudflared:latest
-    container_name: cloudflare_tunnel
-    restart: always
-    command: tunnel --url http://backend:3000
+  # tunnel:
+  #   image: cloudflare/cloudflared:latest
+  #   container_name: cloudflare_tunnel
+  #   restart: always
+  #   command: tunnel --url http://backend:3000
 
   # frontend:
   #   build:
